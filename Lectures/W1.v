@@ -64,6 +64,19 @@ Compute (next_working_day (next_working_day saturday)).
 Homework: Define a function prev_working_day.
 **)
 
+Definition prev_working_day (d:day) : day :=
+  match d with
+  | monday    => friday
+  | tuesday   => monday
+  | wednesday => tuesday
+  | thursday  => wednesday
+  | friday    => thursday
+  | saturday  => friday
+  | sunday    => friday
+  end.
+
+Compute (prev_working_day a_day).
+
 (** Booleans **)
 
 (** Following the pattern of the days of the week above, we can
@@ -262,8 +275,16 @@ Definition odd (n: nat) := negb (even n).
 Homework: Write a recursive definition of odd without using even.
 **)
 
+Fixpoint odd' (n:nat) : bool :=
+  match n with
+  | O        => false
+  | S O      => true
+  | S (S n') => odd' n'
+  end.
+
 Compute (even 4). 
 Compute (odd 10).
+Compute (odd' 10).
 
 Module NatPlayground2.
 
@@ -382,6 +403,14 @@ Check mult_n_Sm.
 (* Homework: Prove that
 forall n m : nat, m + (n * m) = (S n) * m
  *)
+
+Theorem mult_Sn_m : forall n m : nat,
+  m + (n * m) = (S n) * m.
+Proof.
+  intros n m.
+  simpl.
+  reflexivity.
+Qed.
   
 Theorem mult_n_0_m_0 : forall p q : nat,
   (p * 0) + (q * 0) = 0.
