@@ -36,6 +36,14 @@ Theorem mul_0_r : forall n:nat,
   n * 0 = 0.
 *)
 
+Theorem mul_0_r : forall n:nat,
+  n * 0 = 0.
+Proof.
+  intros n. induction n as [|n' IHn'].
+  - reflexivity.
+  - simpl. rewrite IHn'. reflexivity.
+Qed.
+
 Theorem plus_n_Sm : forall n m : nat,
   S (n + m) = n + (S m).
 Proof. intros n m. induction n as [|n' IHn'].
@@ -87,26 +95,35 @@ Qed.
 Theorem leb_refl : forall n:nat,
   (leb n n) = true.
 Proof.
-  (* FILL IN HERE *) Admitted.
+  intros n. induction n as [|n' IHn'].
+  - reflexivity.
+  - simpl. rewrite IHn'. reflexivity.
+Qed.
 
 Theorem zero_neqb_S : forall n:nat,
   0 =? (S n) = false.
 Proof.
-  (* FILL IN HERE *) Admitted.
+  intros n. simpl. reflexivity.
+Qed.
 
 Theorem andb_false_r : forall b : bool,
   andb b false = false.
 Proof.
-  (* FILL IN HERE *) Admitted.
+  intros b. destruct b.
+  - reflexivity.
+  - reflexivity.
+Qed.
 
 Theorem S_neqb_0 : forall n:nat,
   (S n) =? 0 = false.
 Proof.
-  (* FILL IN HERE *) Admitted.
+  intros n. simpl. reflexivity.
+Qed.
 
 Theorem mult_1_l : forall n:nat, 1 * n = n.
 Proof.
-  (* FILL IN HERE *) Admitted.
+  intros n. simpl. rewrite add_0. reflexivity.
+Qed.
 
 (** Structural induction *)
  
